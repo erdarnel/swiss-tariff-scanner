@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swiss tariff scanner</title>
+<meta name="description" content="Point your phone camera at a food or its barcode to see its Swiss import duty level.">
+<meta name="theme-color" content="#d52b1e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#111,#eef0f6);--mute:light-dark(#555,#a6acc0);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d6dcf0,#2a3150);--red:#d52b1e;--free:#0f8a4a;--low:#4f9d1f;--mod:#b57c00;--high:#c0262d;--uns:#6b7280}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff;padding:12px 16px}
+header div,main{max-width:640px;margin:0 auto}
+h1{font-size:22px;line-height:1.1;margin:0;display:flex;gap:10px;align-items:center}
+main{padding:12px 16px 40px}
+#cam{position:relative;aspect-ratio:1;background:#000;border-radius:16px;overflow:hidden}
+#cam video{width:100%;height:100%;object-fit:cover;display:block}
+#cam::after{content:"";position:absolute;inset:14%;border:3px solid rgba(255,255,255,.85);border-radius:14px;pointer-events:none;opacity:0}
+#cam.live::after{opacity:1}
+#cam.flash video{filter:brightness(2)}
+#start{position:absolute;inset:0;margin:auto;width:max-content;height:56px;background:#fff;color:#111;font-weight:700;border:0}
+.controls{display:flex;gap:10px;align-items:center;margin-top:12px}
+#shoot{width:76px;height:76px;border-radius:50%;border:6px solid var(--red);background:var(--bg);flex:none;padding:0}
+#shoot:disabled{opacity:.4}
+#shoot:active{background:var(--red)}
+.controls label{flex:1;font-size:14px;color:var(--mute)}
+input{width:100%;font:16px system-ui,sans-serif;padding:0 12px;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:4px}
+button{font:600 16px system-ui,sans-serif;min-height:46px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--zone);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#status{color:var(--mute);font-size:14px;min-height:22px;margin:10px 0 0}
+#result{margin-top:12px;scroll-margin-top:10px}
+.card{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.band{padding:16px;color:#fff}
+.band small{display:block;font-size:14px;opacity:.92}
+.band strong{display:block;font-size:32px;line-height:1.05;margin:4px 0}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px}
+.meter span{height:8px;border-radius:4px;background:rgba(255,255,255,.3)}
+.meter span.on{background:#fff}
+.body{padding:14px 16px;display:grid;gap:8px}
+.body p{margin:0}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.row b{font-weight:600;text-align:end}
+.note{font-size:14px;color:var(--mute)}
+.alt{justify-self:start;font-size:14px;min-height:40px}
+h2{font-size:18px;margin:26px 0 8px}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+#picks{max-height:340px;overflow:auto;margin-top:8px}
+li button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:start;gap:10px;border:0;font-weight:500}
+li button small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.dot{flex:none;font-size:13px;font-weight:600;color:#fff;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.legend{display:grid;gap:6px;font-size:14px}
+.legend div{display:flex;gap:8px;align-items:center}
+footer{font-size:13px;color:var(--mute);margin-top:24px}
+footer a{color:inherit}
+</style></head><body>
+<header><div><h1><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#fff"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#d52b1e"/></svg>Swiss tariff scanner</h1></div></header>
+<main>
+<div id="cam"><video id="video" playsinline muted></video><button id="start">Turn on camera</button></div>
+<div class="controls"><button id="shoot" aria-label="Take photo" disabled></button>
+<label>Origin, if you know it<input id="origin" type="text" placeholder="e.g. Spain" autocomplete="off"></label></div>
+<p id="status" role="status">Starting the camera…</p>
+<div id="result" hidden></div>
+<section id="pickbox"><h2>Or pick the food</h2>
+<input id="q" type="search" placeholder="Search, e.g. avocado" autocomplete="off" aria-label="Search foods">
+<ul id="picks"></ul></section>
+<h2>Recent checks</h2>
+<ul id="hist"></ul>
+<h2>What the levels mean</h2>
+<div class="legend" id="legend"></div>
+<p class="note">Duty is in CHF per 100 kg. Swiss import VAT of 2.6% applies to all food on top.</p>
+<footer>The camera picture is read on your phone and never saved or uploaded. Only a barcode number is sent, to <a href="https://world.openfoodfacts.org">Open Food Facts</a>. Rates come from the list “Swiss low and no tariff foods” (December 2026); check big orders in <a href="https://www.bazg.admin.ch/en/customs-tariff-tares-services-companies">Tares</a>.</footer>
+</main>
+<script src="lib/tf.min.js" defer></script>
+<script src="app.js" defer></script>
+</body></html>
