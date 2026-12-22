@@ -1,5 +1,5 @@
 {
-const LV={free:{t:"No duty",c:"var(--free)",n:1,d:"0 CHF per 100 kg"},low:{t:"Low duty",c:"var(--low)",n:2,d:"under about 15 CHF per 100 kg"},mod:{t:"Moderate duty",c:"var(--mod)",n:3,d:"about 20 to 60 CHF per 100 kg"},high:{t:"High duty",c:"var(--high)",n:4,d:"over 60, or blocked by a quota"},uns:{t:"Not sure",c:"var(--uns)",n:0,d:"not on the list"}};
+const LV={free:{t:"No duty",c:"var(--free)",n:1,d:"0 CHF per 100 kg"},low:{t:"Low duty",c:"var(--low)",n:2,d:"under about 15 CHF per 100 kg"},mod:{t:"Moderate duty",c:"var(--mod)",n:3,d:"about 20 to 60 CHF per 100 kg"},high:{t:"High duty",c:"var(--high)",n:4,d:"over 60, or blocked by a quota"},uns:{t:"Check Tares",c:"var(--uns)",n:0,d:"not in the app’s list yet"}};
 // [id, name, group, duty text, level, season [m1,d1,m2,d2] when the low rate applies (else high), note]
 const ITEMS=[
 ["salmon","Salmon, fresh or frozen","Fish and seafood","0","free"],
@@ -36,6 +36,13 @@ const ITEMS=[
 ["hazelnuts","Hazelnuts","Nuts","10","low"],
 ["brownrice","Rice, brown or paddy","Grains","0","free"],
 ["whiterice","Rice, white or broken","Grains","0.75","low"],
+["quinoa","Quinoa","Grains","15 in quota, 39 above","low",null,"Most imports come in under the quota at 15 CHF per 100 kg."],
+["pastadurum","Dried pasta, durum wheat only","Pasta","14.60 (1.60 from the EU)","low"],
+["pasta","Other dried pasta (soft wheat, egg)","Pasta","23.95 (10.50 from the EU)","mod"],
+["lentils","Dried lentils","Pulses","0","free",null,"Swiss lentils get a subsidy per hectare instead of a tariff."],
+["chickpeas","Dried chickpeas","Pulses","0 whole, 4 split","free"],
+["beans","Dried beans (kidney, white, black)","Pulses","0","free"],
+["peas","Dried peas","Pulses","0.85 (0 from the EU in quota)","low"],
 ["flour","Flour, oat flakes, cereal meal","Grains","65","high"],
 ["sugar","White and cane sugar","Sugar and syrups","0","free",null,"Only a small levy for the national reserve stock."],
 ["maple","Maple syrup","Sugar and syrups","0 from Canada","free",null,"Duty-free under the Canada trade deal. From elsewhere the rate is not confirmed."],
@@ -62,7 +69,7 @@ const ITEMS=[
 ["potatoes","Fresh potatoes","Potatoes","6 in quota, 64 outside","high",null,"Imports open mainly when the Swiss harvest runs short."],
 ["fries","Frozen potatoes and fries","Potatoes","55","high"],
 ["potflakes","Potato flour and flakes","Potatoes","76.50","high"],
-["crisps","Crisps (chips)","Potatoes","not confirmed","uns"],
+["crisps","Crisps (chips)","Potatoes","70 in quota, 785 above","high",null,"Retail packs of 5 kg or less. The quota is small, so most crisps pay a lot."],
 ["oliveoil","Olive oil, glass bottle of 2 L or less","Olive oil","60.60 from the EU","mod",null,"About 60 cents a kilo. From outside the EU it costs more, except Tunisia and Albania."],
 ["oliveoilbig","Olive oil in cans or larger containers","Olive oil","86.70 from the EU","high"],
 ["beef","Beef and veal","High duty","69 to 159 in quota","high",null,"Much more above the quota."],
@@ -73,6 +80,12 @@ const ITEMS=[
 ["cookingoil","Cooking oils and fats (not olive)","High duty","about 52% on average","high"]
 ];
 const BY=Object.fromEntries(ITEMS.map(i=>[i[0],i]));
+// Swiss tariff numbers checked in Tares on 22 Dec 2026
+const CODE={quinoa:"1008.5021 / .5029",pastadurum:"1902.1910",pasta:"1902.1990",lentils:"0713.4019",chickpeas:"0713.2019 / .2099",beans:"0713.3319",peas:"0713.1019",crisps:"2005.2022 / .2029"};
+// Tariff heading for foods not on the list, so the card can say where to look instead of "not sure"
+const HEAD=[[/chocolate|cocoa/,"1806","Chocolate and cocoa products"],[/biscuit|cookie|cracker|wafer/,"1905","Biscuits and bakery products"],[/bread|cake|pastr/,"1905","Bread and bakery products"],[/breakfast-cereal|muesli|granola|cornflake/,"1904","Breakfast cereals and muesli"],[/confectioner|candies|candy|sweets/,"1704","Sugar confectionery"],[/ice-cream|frozen-dessert/,"2105","Ice cream"],[/jam|marmalade|fruit-spread/,"2007","Jams and fruit spreads"],[/juice|nectar/,"2009","Fruit and vegetable juices"],[/soda|soft-drink|beverage|drink/,"2202","Soft drinks"],[/soup|broth|bouillon/,"2104","Soups and stocks"],[/sauce|ketchup|mayonnaise|mustard|condiment/,"2103","Sauces and condiments"],[/yogurt|yoghurt/,"0403","Yogurt"],[/ready-meal|meals|pizza|sandwich/,"2106","Prepared meals and food preparations"],[/spread|nut-butter|peanut-butter/,"2008","Nut butters and spreads"],[/syrup/,"1702","Syrups and other sugars"],[/tea/,"0902","Tea"],[/meat|sausage|\bhams?\b/,"1601","Sausages and meat products"]];
+const TARES="https://xtares.admin.ch/tares/login/loginFormFiller.do?l=en";
+const headFor=tags=>{for(const t of [...(tags||[])].reverse())for(const h of HEAD)if(h[0].test(t))return h;return null};
 const LDCS=["angola","benin","burkina faso","burundi","central african republic","chad","comoros","congo","democratic republic of the congo","dr congo","djibouti","eritrea","ethiopia","gambia","guinea","guinea-bissau","lesotho","liberia","madagascar","malawi","mali","mauritania","mozambique","niger","rwanda","senegal","sierra leone","somalia","south sudan","sudan","tanzania","togo","uganda","zambia","afghanistan","bangladesh","cambodia","laos","myanmar","nepal","timor-leste","east timor","yemen","haiti","kiribati","solomon islands","tuvalu"];
 const EU=["austria","belgium","bulgaria","croatia","cyprus","czechia","czech republic","denmark","estonia","finland","france","germany","greece","hungary","ireland","italy","latvia","lithuania","luxembourg","malta","netherlands","poland","portugal","romania","slovakia","slovenia","spain","sweden","eu","european union"];
 // ImageNet class index -> list item, for photos of the food itself
@@ -86,7 +99,7 @@ const RULES=[
 [/saffron/,"saffron"],[/black-pepper|white-pepper|peppercorn/,"pepper"],[/cinnamon/,"cinnamon"],[/nutmeg|cardamom|mace/,"nutmeg"],[/cumin|caraway/,"cumin"],[/coriander|anise|fennel/,"anise"],[/ginger/,"ginger"],[/turmeric/,"turmeric"],[/spice|herb/,"groundspice"],
 [/lemon|lime/,"lemons"],[/\bfigs?\b|-figs/,"figs"],[/mango|guava/,"mango"],[/avocado/,"avocado"],[/grapefruit/,"grapefruit"],[/pineapple|dates/,"pineapple"],[/orange|mandarin|clementine/,"oranges"],[/banana/,"bananas"],[/apple|pear|berr|cherr|apricot|peach|plum|grape/,"swissfruit"],
 [/almond/,"almonds"],[/coconut/,"coconut"],[/walnut/,"walnuts"],[/hazelnut/,"hazelnuts"],
-[/brown-rice|paddy/,"brownrice"],[/rice/,"whiterice"],[/flour|oat|cereal|muesli|semolina/,"flour"],
+[/brown-rice|paddy/,"brownrice"],[/rice/,"whiterice"],[/quinoa/,"quinoa"],[/lentil/,"lentils"],[/chickpea|garbanzo/,"chickpeas"],[/dried-pea|split-pea/,"peas"],[/dried-bean|kidney-bean|white-bean|black-bean|haricot/,"beans"],[/durum/,"pastadurum"],[/pasta|spaghetti|macaroni|noodle|penne|fusilli/,"pasta"],[/flour|oat|cereal|muesli|semolina/,"flour"],
 [/maple/,"maple"],[/honey/,"honey"],[/syrup/,"syrups"],[/sugar/,"sugar"],
 [/frozen-sweet-corn/,"frozencorn"],[/frozen.*vegetable|frozen-spinach|frozen-peas/,"frozenveg"],[/sweet-corn|corn/,"cannedcorn"],
 [/crisps|potato-chips/,"crisps"],[/fries|frozen-potato/,"fries"],[/potato-flake|mashed/,"potflakes"],[/potato/,"potatoes"],
@@ -116,10 +129,13 @@ function card(r){
   <div class="body">
   <div class="row"><span>Matched to</span><b>${esc(j.it?j.it[1]:"No close match")}</b></div>
   <div class="row"><span>Duty, CHF per 100 kg</span><b>${esc(j.duty)}</b></div>
+  ${j.it&&CODE[j.it[0]]?`<div class="row"><span>Swiss tariff no.</span><b>${esc(CODE[j.it[0]])}</b></div>`:""}
+  ${!j.it&&r.head?`<div class="row"><span>Tariff heading</span><b>${esc(r.head[1]+" – "+r.head[2])}</b></div>`:""}
   ${r.origin?`<div class="row"><span>Origin</span><b>${esc(r.origin)}</b></div>`:""}
   ${r.barcode?`<div class="row"><span>Barcode</span><b>${esc(r.barcode)}</b></div>`:""}
   ${j.notes.map(n=>`<p>${esc(n)}</p>`).join("")}
   ${r.why?`<p class="note">${esc(r.why)}</p>`:""}
+  ${!j.it?`<p>Open Tares, the official Swiss customs tariff, tap Enter, then search ${r.head?`tariff number <b>${esc(r.head[1])}</b>`:`the product by name`} to see the exact duty.</p><a class="alt btn" href="${TARES}" target="_blank" rel="noopener">Look it up in Tares</a>`:""}
   <button class="alt" data-fix>Not right? Pick the food</button></div></div>`;
 }
 
@@ -202,7 +218,8 @@ async function lookupCode(code){
     const og=(p.origins_tags||[]).map(t=>t.replace(/^[a-z]{2}:/,"").replace(/-/g," ")).filter(t=>!/unknown|other/.test(t));
     const org=origin||(og[0]?og[0].replace(/\b\w/g,m=>m.toUpperCase()):null);
     const name=[p.product_name_en||p.product_name,p.brands?.split(",")[0]].filter(Boolean).join(", ")||`Barcode ${code}`;
-    show({product:name,barcode:code,item_id:item,guess_level:item?null:(tags?"mod":"uns"),origin:org,why:item?"Matched from the product’s category in Open Food Facts.":tags?"A processed food that isn’t on the list. Processed foods with dairy, meat, flour or sugar usually pay moderate to high duty.":"Open Food Facts has no category for this product. Pick the food from the list below."});
+    const head=item?null:headFor(tl);
+    show({product:name,barcode:code,item_id:item,head,guess_level:item?null:"uns",origin:org,why:item?"Matched from the product’s category in Open Food Facts.":head?"Not in the app’s list yet, so here is where it sits in the Swiss tariff. Processed foods with dairy, meat, flour or sugar usually pay moderate to high duty.":tags?"Not in the app’s list yet. Search Tares by the product name.":"Open Food Facts has no category for this product. Pick the food below or search Tares by name."});
     status("Done. Aim at the next item.");
   }catch{status("Couldn’t reach the product database. Check your connection, or pick the food below.")}
 }
