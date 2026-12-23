@@ -11,7 +11,7 @@ const ITEMS=[
 ["greencoffee","Green (unroasted) coffee beans","Coffee, tea and cocoa","0","free"],
 ["roastcoffee","Roasted coffee","Coffee, tea and cocoa","63","high"],
 ["tea","Green and black tea","Coffee, tea and cocoa","0","free"],
-["cocoa","Cocoa beans","Coffee, tea and cocoa","0 or near 0","free"],
+["cocoa","Cocoa beans","Coffee, tea and cocoa","0","free"],
 ["pepper","Whole pepper","Spices","0","free"],
 ["nutmeg","Whole nutmeg, mace, cardamom","Spices","0","free"],
 ["cinnamon","Cinnamon sticks","Spices","0","free"],
@@ -19,8 +19,10 @@ const ITEMS=[
 ["anise","Anise, coriander, fennel seed","Spices","2.50","low"],
 ["ginger","Ginger","Spices","3.75","low"],
 ["turmeric","Turmeric","Spices","5","low"],
+["cloves","Cloves","Spices","0","free"],
+["vanilla","Vanilla","Spices","0","free"],
 ["saffron","Saffron","Spices","68","high"],
-["groundspice","Ground spices and spice mixes","Spices","more than whole spices","mod",null,"Whole spices are cheaper to import. Exact rate not confirmed."],
+["groundspice","Ground spices and spice mixes","Spices","5 to 12.50","low",null,"Whole pepper, cinnamon and nutmeg are duty-free, so buy those whole."],
 ["lemons","Lemons and limes","Fruit","0","free"],
 ["figs","Fresh figs","Fruit","0","free"],
 ["mango","Mangoes and guavas","Fruit","1","low"],
@@ -29,8 +31,28 @@ const ITEMS=[
 ["pineapple","Pineapples, dates, dried figs","Fruit","4","low"],
 ["oranges","Oranges and mandarins","Fruit","7","low"],
 ["bananas","Bananas","Fruit","14","low",null,"Still under 15 cents a kilo."],
-["swissfruit","Apples, pears, berries, stone fruit","Fruit","high in the Swiss season","high",null,"Protected while Swiss fruit is being harvested."],
+["kiwis","Kiwis","Fruit","1","low"],
+["melons","Melons and watermelons","Fruit","2","low"],
+["papayas","Papayas","Fruit","0","free"],
+["blueberries","Blueberries and cranberries, fresh","Fruit","0","free"],
+["raisins","Raisins","Fruit","0","free"],
+["prunes","Prunes","Fruit","0","free"],
+["grapes","Table grapes","Fruit","10 to 15","low"],
+["peaches","Fresh peaches and nectarines","Fruit","11 to 12","low"],
+["apples","Apples","Fruit","4 to 7","low",[6,15,7,14]],
+["pears","Pears","Fruit","4 to 7","low",[4,1,6,30]],
+["strawberries","Strawberries","Fruit","3","low",[9,1,5,14]],
+["raspberries","Raspberries","Fruit","5","low",[9,15,5,31]],
+["blackberries","Blackberries","Fruit","5","low",[11,1,6,30]],
+["cherries","Cherries","Fruit","5","low",[9,1,5,19]],
+["apricots","Apricots","Fruit","5 to 7","low",[9,1,6,30]],
+["plums","Plums","Fruit","5 to 12","low",[10,1,6,30]],
+["cannedpeaches","Canned peaches","Fruit","21 to 25.50","mod"],
 ["almonds","Almonds","Nuts","0","free"],
+["cashews","Cashews","Nuts","0","free"],
+["pistachios","Pistachios","Nuts","0","free"],
+["brazilnuts","Brazil nuts","Nuts","0","free"],
+["pinenuts","Pine nuts","Nuts","4","low"],
 ["coconut","Coconuts","Nuts","2","low"],
 ["walnuts","Walnuts","Nuts","3","low"],
 ["hazelnuts","Hazelnuts","Nuts","10","low"],
@@ -45,30 +67,45 @@ const ITEMS=[
 ["peas","Dried peas","Pulses","0.85 (0 from the EU in quota)","low"],
 ["flour","Flour, oat flakes, cereal meal","Grains","65","high"],
 ["sugar","White and cane sugar","Sugar and syrups","0","free",null,"Only a small levy for the national reserve stock."],
-["maple","Maple syrup","Sugar and syrups","0 from Canada","free",null,"Duty-free under the Canada trade deal. From elsewhere the rate is not confirmed."],
+["maple","Maple syrup","Sugar and syrups","0","free",null,"Duty-free from any country."],
 ["honey","Honey","Sugar and syrups","38","mod",null,"Duty-free from the poorest countries, such as Ethiopia or Tanzania."],
-["syrups","Glucose, agave and other syrups","Sugar and syrups","not confirmed","uns"],
+["syrups","Agave and other table syrups","Sugar and syrups","51","mod"],
+["glucose","Glucose syrup","Sugar and syrups","39","mod"],
 ["garlic","Garlic","Vegetables","0","free"],
 ["asparagus","Green asparagus","Vegetables","0","free",[6,16,4,30]],
 ["chili","Chili peppers","Vegetables","0","free"],
 ["tomatoes","Tomatoes (all kinds)","Vegetables","5","low",[10,21,4,30]],
-["sweetpep","Sweet peppers","Vegetables","6","low",[11,1,3,31]],
+["sweetpep","Sweet peppers","Vegetables","6 from Nov to Mar, 13.60 from Apr to Oct","low"],
 ["iceberg","Iceberg and batavia lettuce","Vegetables","7","low",[1,1,2,29]],
-["lettuce","Head, cos and lollo lettuce","Vegetables","10","low",[12,15,2,29]],
-["lambs","Lamb’s lettuce","Vegetables","10","low",[7,1,7,31],"Mostly held to the import quota."],
+["lettuce","Head, cos and lollo lettuce","Vegetables","10","low",[12,21,2,29],"Head lettuce is already cheap from 11 Dec."],
+["lambs","Lamb’s lettuce","Vegetables","10","low",[7,2,7,14]],
 ["cucumbers","Cucumbers","Vegetables","10","low",[10,21,4,14]],
-["cauli","Cauliflower and broccoli","Vegetables","7","low",[12,1,4,30]],
+["cauli","Cauliflower and broccoli","Vegetables","7 (broccoli 10)","low",[12,1,4,30]],
 ["brussels","Brussels sprouts","Vegetables","10","low",[2,1,8,31]],
 ["witloof","Witloof chicory (endive)","Vegetables","7","low",[5,21,9,30]],
 ["mushrooms","Mushrooms","Vegetables","8.50","low"],
 ["gherkins","Gherkins","Vegetables","8.50","low"],
-["cannedcorn","Canned sweet corn","Vegetables","3","low"],
-["otherveg","Courgettes, aubergines, spinach, celery, carrots, onions, leeks","Vegetables","low off-season","low",[11,1,4,30],"Cheap in winter and spring, held to the quota in summer. Exact windows vary by vegetable."],
+["cannedcorn","Canned sweet corn","Vegetables","0","free"],
+["cannedtomatoes","Canned tomatoes","Vegetables","16","low",null,"Packs of 5 kg or less. Concentrated tomato purée pays up to 41."],
+["olives","Olives, in jars or cans","Vegetables","39","mod"],
+["courgettes","Courgettes","Vegetables","10","low",[10,31,4,19]],
+["aubergines","Aubergines","Vegetables","10","low",[10,16,5,31]],
+["squash","Pumpkin and squash","Vegetables","8.50","low"],
+["freshcorn","Fresh sweet corn","Vegetables","8.50","low"],
+["spinach","Fresh spinach","Vegetables","10","low",[12,16,2,14]],
+["celery","Celery stalks","Vegetables","10","low",[1,1,4,30]],
+["artichokes","Fresh artichokes","Vegetables","10","low",[11,1,5,31]],
+["cardoon","Cardoon","Vegetables","7","low",[3,11,9,30]],
+["carrots","Carrots","Vegetables","4","low",[5,11,5,24]],
+["onions","Onions","Vegetables","2.90","low",[5,16,5,29],"Spring onions and small flat white onions are cheap from 31 Oct to 31 Mar instead."],
+["leeks","Leeks","Vegetables","10","low",[2,16,2,29]],
+["cabbage","White and red cabbage","Vegetables","3","low",[5,2,5,14],"This is the window for white cabbage. Red cabbage is cheap from 16 to 29 May."],
+["otherveg","Other fresh vegetables","Vegetables","varies by vegetable and month","uns"],
 ["frozenveg","Frozen vegetables","Vegetables","47 to 55","high"],
 ["frozencorn","Frozen sweet corn","Vegetables","12.50","low"],
 ["potatoes","Fresh potatoes","Potatoes","6 in quota, 64 outside","high",null,"Imports open mainly when the Swiss harvest runs short."],
 ["fries","Frozen potatoes and fries","Potatoes","55","high"],
-["potflakes","Potato flour and flakes","Potatoes","76.50","high"],
+["potflakes","Potato flour and flakes","Potatoes","30 in quota, 426 above","high"],
 ["crisps","Crisps (chips)","Potatoes","70 in quota, 785 above","high",null,"Retail packs of 5 kg or less. The quota is small, so most crisps pay a lot."],
 ["oliveoil","Olive oil, glass bottle of 2 L or less","Olive oil","60.60 from the EU","mod",null,"About 60 cents a kilo. From outside the EU it costs more, except Tunisia and Albania."],
 ["oliveoilbig","Olive oil in cans or larger containers","Olive oil","86.70 from the EU","high"],
@@ -87,24 +124,28 @@ const HEAD=[[/chocolate|cocoa/,"1806","Chocolate and cocoa products"],[/biscuit|
 const TARES="https://xtares.admin.ch/tares/login/loginFormFiller.do?l=en";
 const headFor=tags=>{for(const t of [...(tags||[])].reverse())for(const h of HEAD)if(h[0].test(t))return h;return null};
 const LDCS=["angola","benin","burkina faso","burundi","central african republic","chad","comoros","congo","democratic republic of the congo","dr congo","djibouti","eritrea","ethiopia","gambia","guinea","guinea-bissau","lesotho","liberia","madagascar","malawi","mali","mauritania","mozambique","niger","rwanda","senegal","sierra leone","somalia","south sudan","sudan","tanzania","togo","uganda","zambia","afghanistan","bangladesh","cambodia","laos","myanmar","nepal","timor-leste","east timor","yemen","haiti","kiribati","solomon islands","tuvalu"];
+// Rates for food grown in the EU: [duty, level, yearly quota?]. From Annex 1 of the EU-Swiss farm agreement (in force
+// June 2002, same rates in the 2015 text). Roasted coffee is from Protocol 2 of the free trade agreement. Not yet checked in Tares.
+// For items with a season, the EU rate also applies only in that season.
+const EURATE={roastcoffee:["0","free"],saffron:["0","free"],oranges:["0","free"],kiwis:["0","free"],melons:["0","free"],strawberries:["0","free",1],apricots:["0","free",1],cannedpeaches:["0","free"],hazelnuts:["0","free"],pinenuts:["0","free"],tomatoes:["0","free",1],iceberg:["0","free",1],witloof:["0","free",1],cucumbers:["5","low",1],gherkins:["3.50","low",1],aubergines:["0","free",1],courgettes:["0","free",1],mushrooms:["0","free"],sweetpep:["2.50 from Nov to Mar, 5 in quota from Apr to Oct","low"],cannedtomatoes:["4.50","low"],olives:["0","free"]};
 const EU=["austria","belgium","bulgaria","croatia","cyprus","czechia","czech republic","denmark","estonia","finland","france","germany","greece","hungary","ireland","italy","latvia","lithuania","luxembourg","malta","netherlands","poland","portugal","romania","slovakia","slovenia","spain","sweden","eu","european union"];
 // ImageNet class index -> list item, for photos of the food itself
-const SEEN={950:"oranges",951:"lemons",952:"figs",953:"pineapple",954:"bananas",948:"swissfruit",949:"swissfruit",937:"cauli",938:"cauli",939:"otherveg",940:"otherveg",941:"otherveg",942:"otherveg",943:"cucumbers",944:"otherveg",946:"otherveg",936:"otherveg",945:"sweetpep",947:"mushrooms",991:"mushrooms",992:"mushrooms",996:"mushrooms",997:"mushrooms",935:"potatoes",391:"salmon",390:"seafish",394:"seafish",118:"shrimp",119:"shrimp",121:"shrimp",122:"shrimp",123:"shrimp",124:"shrimp",987:"otherveg",998:"otherveg",599:"honey"};
+const SEEN={950:"oranges",951:"lemons",952:"figs",953:"pineapple",954:"bananas",948:"apples",949:"strawberries",937:"cauli",938:"cauli",939:"courgettes",940:"squash",941:"squash",942:"squash",943:"cucumbers",944:"artichokes",946:"cardoon",936:"cabbage",945:"sweetpep",947:"mushrooms",991:"mushrooms",992:"mushrooms",996:"mushrooms",997:"mushrooms",935:"potatoes",391:"salmon",390:"seafish",394:"seafish",118:"shrimp",119:"shrimp",121:"shrimp",122:"shrimp",123:"shrimp",124:"shrimp",987:"freshcorn",998:"freshcorn",599:"honey"};
 const NAMES={950:"Orange",951:"Lemon",952:"Fig",953:"Pineapple",954:"Banana",948:"Apple",949:"Strawberries",937:"Broccoli",938:"Cauliflower",939:"Courgette",940:"Squash",941:"Squash",942:"Butternut squash",943:"Cucumber",944:"Artichoke",946:"Cardoon",936:"Cabbage",945:"Sweet pepper",947:"Mushroom",991:"Mushroom",992:"Mushroom",996:"Mushroom",997:"Mushroom",935:"Potato",391:"Salmon",390:"Eel",394:"Sturgeon",118:"Crab",119:"Crab",121:"King crab",122:"Lobster",123:"Lobster",124:"Crayfish",987:"Corn",998:"Corn",599:"Honeycomb"};
 // Open Food Facts category tags -> list item (first rule that matches wins)
 const RULES=[
 [/sauce|ketchup|juice|nectar|chocolate|biscuit|cookie|cake|ready-meal|meals|beverage|drink|soup|jam|spread|confectioner|candies|pastr|pizza|sandwich|yogurt|dessert/,null],
 [/green-coffee/,"greencoffee"],[/coffee/,"roastcoffee"],[/teas\b|-tea|tea-/,"tea"],[/cocoa-bean/,"cocoa"],
 [/salmon/,"salmon"],[/tuna/,"tuna"],[/\bcod/,"cod"],[/shrimp|prawn|crustacean/,"shrimp"],[/trout/,"trout"],[/fish|seafood/,"seafish"],
-[/saffron/,"saffron"],[/black-pepper|white-pepper|peppercorn/,"pepper"],[/cinnamon/,"cinnamon"],[/nutmeg|cardamom|mace/,"nutmeg"],[/cumin|caraway/,"cumin"],[/coriander|anise|fennel/,"anise"],[/ginger/,"ginger"],[/turmeric/,"turmeric"],[/spice|herb/,"groundspice"],
-[/lemon|lime/,"lemons"],[/\bfigs?\b|-figs/,"figs"],[/mango|guava/,"mango"],[/avocado/,"avocado"],[/grapefruit/,"grapefruit"],[/pineapple|dates/,"pineapple"],[/orange|mandarin|clementine/,"oranges"],[/banana/,"bananas"],[/apple|pear|berr|cherr|apricot|peach|plum|grape/,"swissfruit"],
-[/almond/,"almonds"],[/coconut/,"coconut"],[/walnut/,"walnuts"],[/hazelnut/,"hazelnuts"],
+[/saffron/,"saffron"],[/vanilla/,"vanilla"],[/cloves/,"cloves"],[/black-pepper|white-pepper|peppercorn/,"pepper"],[/cinnamon/,"cinnamon"],[/nutmeg|cardamom|mace/,"nutmeg"],[/cumin|caraway/,"cumin"],[/coriander|anise|fennel/,"anise"],[/ginger/,"ginger"],[/turmeric/,"turmeric"],[/spice|herb/,"groundspice"],
+[/lemon|lime/,"lemons"],[/\bfigs?\b|-figs/,"figs"],[/mango|guava/,"mango"],[/avocado/,"avocado"],[/grapefruit/,"grapefruit"],[/pineapple|dates/,"pineapple"],[/orange|mandarin|clementine/,"oranges"],[/banana/,"bananas"],[/kiwi/,"kiwis"],[/melon/,"melons"],[/papaya/,"papayas"],[/blueberr|cranberr/,"blueberries"],[/raisin/,"raisins"],[/prune/,"prunes"],[/canned-peach|peaches-in-syrup/,"cannedpeaches"],[/strawberr/,"strawberries"],[/raspberr/,"raspberries"],[/blackberr/,"blackberries"],[/cherr(y|ies)$/,"cherries"],[/apricot/,"apricots"],[/peach|nectarine/,"peaches"],[/plum/,"plums"],[/grape/,"grapes"],[/apple/,"apples"],[/\bpears?\b/,"pears"],
+[/almond/,"almonds"],[/cashew/,"cashews"],[/pistachio/,"pistachios"],[/brazil-nut/,"brazilnuts"],[/pine-nut/,"pinenuts"],[/coconut/,"coconut"],[/walnut/,"walnuts"],[/hazelnut/,"hazelnuts"],
 [/brown-rice|paddy/,"brownrice"],[/rice/,"whiterice"],[/quinoa/,"quinoa"],[/lentil/,"lentils"],[/chickpea|garbanzo/,"chickpeas"],[/dried-pea|split-pea/,"peas"],[/dried-bean|kidney-bean|white-bean|black-bean|haricot/,"beans"],[/durum/,"pastadurum"],[/pasta|spaghetti|macaroni|noodle|penne|fusilli/,"pasta"],[/flour|oat|cereal|muesli|semolina/,"flour"],
-[/maple/,"maple"],[/honey/,"honey"],[/syrup/,"syrups"],[/sugar/,"sugar"],
+[/maple/,"maple"],[/honey/,"honey"],[/glucose/,"glucose"],[/syrup/,"syrups"],[/sugar/,"sugar"],
 [/frozen-sweet-corn/,"frozencorn"],[/frozen.*vegetable|frozen-spinach|frozen-peas/,"frozenveg"],[/sweet-corn|corn/,"cannedcorn"],
 [/crisps|potato-chips/,"crisps"],[/fries|frozen-potato/,"fries"],[/potato-flake|mashed/,"potflakes"],[/potato/,"potatoes"],
-[/garlic/,"garlic"],[/asparagus/,"asparagus"],[/chili|chilli/,"chili"],[/tomato/,"tomatoes"],[/bell-pepper|sweet-pepper|peppers/,"sweetpep"],[/iceberg|batavia/,"iceberg"],[/lamb-s-lettuce|corn-salad|mache/,"lambs"],[/lettuce|salad/,"lettuce"],[/gherkin|pickle|cornichon/,"gherkins"],[/cucumber/,"cucumbers"],[/cauliflower|broccoli/,"cauli"],[/brussels/,"brussels"],[/chicory|endive|witloof/,"witloof"],[/mushroom/,"mushrooms"],[/vegetable|courgette|zucchini|aubergine|eggplant|spinach|celery|carrot|onion|leek/,"otherveg"],
-[/olive-oil/,"oliveoil"],[/oil|fat|margarine/,"cookingoil"],
+[/garlic/,"garlic"],[/asparagus/,"asparagus"],[/chili|chilli/,"chili"],[/canned-.*tomato|tomato-pulp|peeled-tomato|chopped-tomato/,"cannedtomatoes"],[/tomato/,"tomatoes"],[/bell-pepper|sweet-pepper|peppers/,"sweetpep"],[/iceberg|batavia/,"iceberg"],[/lamb-s-lettuce|corn-salad|mache/,"lambs"],[/lettuce|salad/,"lettuce"],[/gherkin|pickle|cornichon/,"gherkins"],[/cucumber/,"cucumbers"],[/cauliflower|broccoli/,"cauli"],[/brussels/,"brussels"],[/chicory|endive|witloof/,"witloof"],[/mushroom/,"mushrooms"],[/courgette|zucchini/,"courgettes"],[/aubergine|eggplant/,"aubergines"],[/pumpkin|squash/,"squash"],[/spinach/,"spinach"],[/celery/,"celery"],[/artichoke/,"artichokes"],[/carrot/,"carrots"],[/onion/,"onions"],[/leek/,"leeks"],[/cabbage/,"cabbage"],[/vegetable/,"otherveg"],
+[/olive-oil/,"oliveoil"],[/\bolives\b/,"olives"],[/oil|fat|margarine/,"cookingoil"],
 [/beef|veal/,"beef"],[/blue-cheese|gorgonzola|roquefort/,"bluecheese"],[/cheese/,"cheese"],[/egg/,"eggs"],[/butter|cream|milk|dairy/,"dairy"]];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -116,10 +157,14 @@ function judge(r){
   const it=r.item_id&&BY[r.item_id];const o=(r.origin||"").toLowerCase().trim();
   let lv=it?it[4]:(LV[r.guess_level]?r.guess_level:"uns"),duty=it?it[3]:"not on the list",notes=[];
   if(it&&it[6])notes.push(it[6]);
-  if(it&&it[5]){const ok=inSeason(it[5],new Date());notes.unshift(`Cheap to import ${win(it[5])}. `+(ok?"That’s now.":"Right now the Swiss season quota applies, so expect a high duty."));if(!ok)lv="high"}
-  if(o&&LDCS.some(c=>o===c||o.includes(c))){lv="free";duty="0 from "+r.origin;notes.unshift(`${r.origin} is one of the least developed countries, so its food enters Switzerland duty-free (with a proof of origin).`)}
+  const ok=!it||!it[5]||inSeason(it[5],new Date());
+  if(it&&it[5]){notes.unshift(`Cheap to import ${win(it[5])}. `+(ok?"That’s now.":"Right now the Swiss season quota applies, so expect a high duty."));if(!ok){lv="high";duty=`${it[3]} in quota, much more above it`}}
+  const eu=ok&&it&&EURATE[it[0]];
+  if(o&&LDCS.includes(o)){lv="free";duty="0 from "+r.origin;notes.unshift(`${r.origin} is one of the least developed countries, so its food enters Switzerland duty-free (with a proof of origin).`)}
   else if(o&&it&&it[0]==="cheese"&&(EU.includes(o)||o.includes("united kingdom")||o==="uk")){lv="free";duty="0 from "+r.origin;notes.unshift("EU and UK cheese trades duty-free.")}
   else if(it&&/oliveoil/.test(it[0])&&(o.includes("tunisia")||o.includes("albania"))){notes.unshift(`${r.origin} gets a lower olive oil rate under its trade deal.`);lv="low"}
+  else if(eu&&EU.includes(o)){lv=eu[1];duty=`${eu[0]} from ${r.origin}`;notes.unshift(`This is the rate for food grown in the EU${eu[2]?", up to a yearly quota":""}. The importer needs proof of EU origin. Not yet checked in Tares.`)}
+  else if(eu&&!o)notes.push(`If it was grown in the EU: ${eu[0]}${eu[2]?", up to a yearly quota":""}. Type the country under Origin to see that rate.`);
   return {lv,duty,notes,it};
 }
 function card(r){
@@ -153,9 +198,11 @@ drawHist();
 $("hist").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(hist[+b.dataset.i],false)});
 
 // ---- pick list (manual search, works offline) ----
+const PLAIN=new Set(["Fish and seafood","Spices","Fruit","Nuts","Grains","Pasta","Pulses","Vegetables","Potatoes"]);
 function drawPick(){
   const q=$("q").value.trim().toLowerCase();
-  const list=ITEMS.filter(i=>!q||(i[1]+" "+i[2]).toLowerCase().includes(q));
+  // Search the food name. Group names count only where every item in the group is that food, so "tea" doesn't list coffee.
+  const list=ITEMS.filter(i=>!q||i[1].toLowerCase().includes(q)||(PLAIN.has(i[2])&&i[2].toLowerCase().includes(q)));
   $("picks").innerHTML=list.map(i=>{const L=LV[judge({item_id:i[0]}).lv];return `<li><button data-id="${i[0]}"><span>${esc(i[1])}<small>${esc(i[2])}</small></span><span class="dot" style="background:${L.c}">${L.t}</span></button></li>`}).join("")||'<li class="note">No match. Try another word.</li>';
 }
 $("q").addEventListener("input",drawPick);
